@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloudops-nexus-deployment
+  labels:
+    app: cloudops-nexus
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: cloudops-nexus
+  template:
+    metadata:
+      labels:
+        app: cloudops-nexus
+    spec:
+      containers:
+        - name: cloudops-nexus-app
+          image: nov-24-app:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
