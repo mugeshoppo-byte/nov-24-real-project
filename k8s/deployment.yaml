@@ -18,6 +18,8 @@ spec:
         - name: cloudops-nexus-app
           image: nov-24-app:v1
           imagePullPolicy: IfNotPresent
+          stdin: true
+          tty: true
           ports:
             - containerPort: 8000
           resources:
